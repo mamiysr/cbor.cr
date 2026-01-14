@@ -8,12 +8,12 @@ cbor.cr is a lightweight, dependency-free, high-performance and **RFC 8949** com
 * [x] **Streaming Support:** Encode and decode directly to/from any `IO` (files, sockets, memory) without loading entire payloads into RAM.
 * [x] **Semantic Tags:** Native support for CBOR Tags (Major Type 6) to add metadata to your data structures.
 * [x] **Type Safety:** Seamless integration with Crystal’s type system using the `CBOR::Value` alias.
+* [x] **Diagnostic & Debugging Tools:** Utilities for human-readable CBOR diagnostic notation and hex inspection to visualize hierarchy for low-level debugging.
 
 ## Roadmap & Future Enhancements
 
 * [ ] **`CBOR::Serializable` Module:** Implement a high-level API similar to `JSON::Serializable` for seamless object mapping using class annotations.
 * [ ] **Extensible Tag Registry:** Develop a plugin system to register custom converters for specific CBOR Tags, enabling automatic conversion between custom types and binary data.
-* [ ] **Diagnostic & Debugging Tools:** Add utilities for human-readable CBOR diagnostic notation and hex/Base64 stream inspection to simplify debugging.
 
 
 ## Installation
@@ -85,6 +85,39 @@ decoded = CBOR.decode(encoded).as(CBOR::Tag)
 
 puts "Tag ID: #{decoded.id}"      # => 1
 puts "Content: #{decoded.content}" # => "2026-01-14"
+```
+
+### Diagnostic & Debugging
+`.diagnose` provides JSON like human-readable text representation of encoded binary data for quick verification,
+`.inspect_hex` performs deep structural analysis to visualize exactly how each byte maps to the data hierarchy for low-level debugging.
+
+```crystal
+data = {
+  "name"    => "Crystal",
+  "version" => 1.18,
+  "active"  => true,
+  "tags"    => [1, 2, 3]
+}
+
+encoded = CBOR.encode(data)
+
+pp CBOR.inspect_hex(encoded)
+# Offset | Hex Bytes  | Structure
+# -------|------------|----------------
+# 0000   | A4           | Map(size: 4)
+# 0001   | 64 6E 61 6D_ |   String(4): "name"
+# 0006   | 67 43 72 79_ |   String(7): "Crystal"
+# 000E   | 67 76 65 72_ |   String(7): "version"
+# 0016   | FB 3F F2 E1_ |   Float64: 1.18
+# 001F   | 66 61 63 74_ |   String(6): "active"
+# 0026   | F5           |   Simple: true
+# 0027   | 64 74 61 67_ |   String(4): "tags"
+# 002C   | 83           |   Array(size: 3)
+# 002D   | 01           |     Positive Int: 1
+# 002E   | 02           |     Positive Int: 2
+# 002F   | 03           |     Positive Int: 3
+
+puts CBOR.diagnose(encoded) # => {"name": "Crystal", "version": 1.18, "active": true, "tags": [1, 2, 3]}
 ```
 
 
