@@ -1,6 +1,6 @@
-# Crystal CBOR (RFC 8949)
+# ABOUT IT
 
-A lightweight, dependency-free, high-performance and **RFC 8949** compliant CBOR (Concise Binary Object Representation) implementation for the Crystal programming language.
+cbor.cr is a lightweight, dependency-free, high-performance and **RFC 8949** compliant CBOR (Concise Binary Object Representation) implementation for the Crystal programming language.
 
 ## Key Features
 
@@ -22,8 +22,8 @@ Add the library to your `shard.yml`:
 
 ```yaml
 dependencies:
-  crystal_cbor:
-    github: mamiysr/crystal_cbor
+  cbor:
+    github: mamiysr/cbor.cr
 ```
 
 Then, install the dependencies:
@@ -38,7 +38,7 @@ shards install
 Transforming data structures to binary and back is straightforward.
 
 ```crystal
-require "crystal_cbor"
+require "cbor"
 
 # Create a data structure
 data = {
