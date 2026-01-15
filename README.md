@@ -1,6 +1,6 @@
-# ABOUT IT
+# cbor.cr
 
-cbor.cr is a lightweight, dependency-free, high-performance and **RFC 8949** compliant CBOR (Concise Binary Object Representation) implementation for the Crystal programming language.
+a lightweight, dependency-free, high-performance and **RFC 8949** compliant CBOR (Concise Binary Object Representation) implementation for the Crystal programming language.
 
 ## Key Features
 
